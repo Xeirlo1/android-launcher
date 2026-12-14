@@ -27,3 +27,9 @@ if(ARCLIGHT_DISCORD_SDK)
 else()
     message(WARNING "Discord Social SDK AAR not found; Rich Presence is disabled in this build.")
 endif()
+
+
+# Discord Social SDK Rich Presence bridge (the SDK AAR is packaged by Gradle).
+add_library(csdiscord SHARED csdiscord.c)
+target_include_directories(csdiscord PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(csdiscord PRIVATE android log dl)
