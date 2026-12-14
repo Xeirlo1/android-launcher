@@ -7,7 +7,7 @@
 
 #if defined(ARCLIGHT_DISCORD_SDK_AVAILABLE)
 #define DISCORDPP_IMPLEMENTATION
-#include <discordpp.h>
+#include "discordpp.h"
 #endif
 
 namespace {
