@@ -35,6 +35,7 @@
         android:required="false" />
 
     <application
+        android:name=".DiscordPresenceApplication"
         android:allowBackup="true"
         android:appCategory="game"
         android:dataExtractionRules="@xml/data_extraction_rules"
