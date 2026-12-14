@@ -5,3 +5,7 @@
 
 # note: if you're going to add more rules, consider the @Keep annotation
 # this should really only be kept to non-custom code
+
+
+# JNI entry points are resolved by their unmangled class and method names.
+-keep class com.geode.launcher.discord.DiscordRpc { *; }
