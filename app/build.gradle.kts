@@ -250,7 +250,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.geode.launcher"
+        applicationId = "com.geode.launcher.discord"
         minSdk = 24
         targetSdk = 37
         versionCode = 32
