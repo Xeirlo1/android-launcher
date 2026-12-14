@@ -58,18 +58,18 @@ jobs:
       run: |
         ./gradlew app:assembleStandard${{ matrix.config.name }} \
           -Pandroid.injected.signing.store.file="$HOME/release.keystore" \
-          -Pandroid.injected.signing.store.password="${{secrets.KEYSTORE_PASSWORD}}" \
-          -Pandroid.injected.signing.key.alias="${{secrets.KEY_ALIAS}}" \
-          -Pandroid.injected.signing.key.password="${{secrets.KEY_PASSWORD}}"
+          -Pandroid.injected.signing.store.password="android" \
+          -Pandroid.injected.signing.key.alias="launcher" \
+          -Pandroid.injected.signing.key.password="android"
 
     - name: Build project (Google Play)
       if: ${{ matrix.config.flavor == 'googlePlay' }}
       run: |
         ./gradlew app:bundleGooglePlayRelease -PdisableAbiSplits \
           -Pandroid.injected.signing.store.file="$HOME/release.keystore" \
-          -Pandroid.injected.signing.store.password="${{secrets.KEYSTORE_PASSWORD}}" \
-          -Pandroid.injected.signing.key.alias="${{secrets.KEY_ALIAS}}" \
-          -Pandroid.injected.signing.key.password="${{secrets.KEY_PASSWORD}}"
+          -Pandroid.injected.signing.store.password="android" \
+          -Pandroid.injected.signing.key.alias="launcher" \
+          -Pandroid.injected.signing.key.password="android"
 
     - name: Rename universal apk
       id: rename_apk_universal
