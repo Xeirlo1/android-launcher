@@ -39,8 +39,16 @@ jobs:
         distribution: temurin
         cache: gradle
 
-    - name: Generate keystore file
-      run: echo ${{secrets.KEYSTORE_FILE}} | base64 -d > ~/release.keystore
+    - name: Generate CI signing keystore
+      run: |
+        keytool -genkeypair -v \
+          -keystore "$HOME/release.keystore" \
+          -storetype JKS \
+          -storepass android \
+          -keypass android \
+          -alias launcher \
+          -keyalg RSA -keysize 2048 -validity 10000 \
+          -dname "CN=Geode Launcher, OU=CI, O=Geode, L=Unknown, S=Unknown, C=US"
 
     - name: Fix gradle permissions
       run: chmod +x ./gradlew
