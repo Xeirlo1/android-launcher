@@ -1,4 +1,5 @@
 name: Build launcher
+# CI signing is generated per run; no repository signing secrets required.
 
 on:
   workflow_dispatch:
