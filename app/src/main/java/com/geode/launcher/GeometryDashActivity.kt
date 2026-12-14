@@ -26,7 +26,6 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.updatePadding
 import com.customRobTop.BaseRobTopActivity
 import com.customRobTop.JniToCpp
-import com.geode.launcher.discord.DiscordRpc
 import com.geode.launcher.main.LaunchNotification
 import com.geode.launcher.main.determineDisplayedCards
 import com.geode.launcher.utils.Constants
@@ -579,7 +578,6 @@ class GeometryDashActivity : AppCompatActivity(), Cocos2dxHelper.Cocos2dxHelperL
     }
 
     override fun onDestroy() {
-        DiscordRpc.shutdown()
         super.onDestroy()
         FMOD.close()
     }
@@ -598,7 +596,6 @@ class GeometryDashActivity : AppCompatActivity(), Cocos2dxHelper.Cocos2dxHelperL
 
     override fun onResume() {
         super.onResume()
-        DiscordRpc.start(this)
         mIsOnPause = false
         BaseRobTopActivity.isPaused = false
         if (mHasWindowFocus && !this.mIsRunning) {
