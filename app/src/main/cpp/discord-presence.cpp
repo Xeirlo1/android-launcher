@@ -30,8 +30,9 @@ Java_com_geode_launcher_DiscordPresenceApplication_nativeStartDiscordPresence(
 
     discordpp::Activity activity;
     activity.SetType(discordpp::ActivityTypes::Playing);
-    activity.SetName("Geometry Dash");
-    activity.SetState("Playing Geometry Dash");
+    activity.SetDetails("Playing Geometry Dash");
+    activity.SetState("In-game");
+    activity.SetSupportedPlatforms(discordpp::ActivityGamePlatforms::Android);
 
     discordpp::ActivityTimestamps timestamps;
     timestamps.SetStart(std::time(nullptr));
