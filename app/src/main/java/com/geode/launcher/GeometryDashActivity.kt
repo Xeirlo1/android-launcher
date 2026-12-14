@@ -126,8 +126,6 @@ class GeometryDashActivity : AppCompatActivity(), Cocos2dxHelper.Cocos2dxHelperL
             return
         }
 
-        DiscordRpc.start(this)
-
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 mGLSurfaceView?.sendKeyBack()
@@ -600,6 +598,7 @@ class GeometryDashActivity : AppCompatActivity(), Cocos2dxHelper.Cocos2dxHelperL
 
     override fun onResume() {
         super.onResume()
+        DiscordRpc.start(this)
         mIsOnPause = false
         BaseRobTopActivity.isPaused = false
         if (mHasWindowFocus && !this.mIsRunning) {
@@ -617,6 +616,7 @@ class GeometryDashActivity : AppCompatActivity(), Cocos2dxHelper.Cocos2dxHelperL
     }
 
     override fun onPause() {
+        DiscordRpc.shutdown()
         super.onPause()
         mIsOnPause = true
         BaseRobTopActivity.isPaused = true
