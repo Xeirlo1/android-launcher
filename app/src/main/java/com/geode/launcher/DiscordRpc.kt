@@ -30,7 +30,7 @@ object DiscordRpc {
             }
             nativeUpdate(
                 "Geometry Dash", "Playing Geometry Dash", "In-game",
-                "geometry_dash_icon", "Geometry Dash", null, null, null,
+                null, null, null, null, null, null, null,
                 System.currentTimeMillis() / 1000L, 0L, 0, 0,
                 null, null, null, null, null, 0, 0
             )
