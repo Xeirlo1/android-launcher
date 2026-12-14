@@ -16,6 +16,7 @@ plugins {
 }
 
 val currentGeodeVersion = "6.0.0"
+val discordSdkAar = file("libs/discord_partner_sdk.aar")
 
 abstract class DownloadVersionMetadataTask : DefaultTask() {
     @get:Input
@@ -263,6 +264,9 @@ android {
         externalNativeBuild {
             cmake {
                 arguments("-DANDROID_STL=c++_shared")
+                if (discordSdkAar.exists()) {
+                    arguments("-DARCLIGHT_DISCORD_SDK=ON")
+                }
             }
         }
 
@@ -321,6 +325,7 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+        prefab = true
     }
     packaging {
         resources {
@@ -374,6 +379,11 @@ dependencies {
     implementation ("com.mikepenz:multiplatform-markdown-renderer-android:0.46.0")
     implementation ("com.mikepenz:multiplatform-markdown-renderer-m3:0.46.0")
     implementation ("androidx.browser:browser:1.10.0")
+    if (discordSdkAar.exists()) {
+        implementation(files(discordSdkAar))
+    } else {
+        logger.warn("Discord Social SDK AAR missing: Rich Presence native bridge will compile as a no-op.")
+    }
     debugImplementation ("androidx.compose.ui:ui-tooling")
     coreLibraryDesugaring ("com.android.tools:desugar_jdk_libs:2.1.5")
 }
