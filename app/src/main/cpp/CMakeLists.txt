@@ -5,6 +5,7 @@ project(launcherfix)
 add_library(launcherfix SHARED
     launcher-fix.cpp
     patcher.cpp
+    discord-presence.cpp
 )
 
 target_compile_features(launcherfix PUBLIC cxx_std_20)
@@ -19,16 +20,10 @@ set_target_properties(launcherfix PROPERTIES
 
 target_link_libraries(launcherfix PRIVATE log)
 
-# The Discord Social SDK is supplied by app/libs/discord_partner_sdk.aar.
-# Link its Prefab target to the JNI bridge so cdiscord.h and the SDK runtime
-# are both available to the native compiler/linker.
-find_package(discord_partner_sdk REQUIRED CONFIG)
-
-add_library(csdiscord SHARED csdiscord.c)
-target_compile_features(csdiscord PRIVATE c_std_11)
-target_link_libraries(csdiscord PRIVATE
-    discord_partner_sdk::discord_partner_sdk
-    android
-    log
-    dl
-)
+if(ARCLIGHT_DISCORD_SDK)
+    find_package(discord_partner_sdk REQUIRED CONFIG)
+    target_compile_definitions(launcherfix PRIVATE ARCLIGHT_DISCORD_SDK_AVAILABLE=1)
+    target_link_libraries(launcherfix PRIVATE discord_partner_sdk::discord_partner_sdk)
+else()
+    message(WARNING "Discord Social SDK AAR not found; Rich Presence is disabled in this build.")
+endif()
